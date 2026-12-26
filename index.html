@@ -470,6 +470,13 @@
         });
         const szA = radioVal('sizeA', 'fit'), szB = radioVal('sizeB', 'fit'); // 大きさも人ごとに付いて回る
         checkRadio('sizeA', szB); checkRadio('sizeB', szA);
+    // 入れ替えた状態を保存する (プロフィール保存はinputイベントで走るため)
+    ['name', 'gender', 'height', 'color'].forEach(field => {
+        ['A', 'B'].forEach(side => {
+            const el = document.getElementById(field + side);
+            if (el) el.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+    });
         updateScene();
     }
 
